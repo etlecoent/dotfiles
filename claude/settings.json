@@ -48,5 +48,9 @@
     "padding": 0
   },
   "autoMemoryEnabled": false,
-  "theme": "auto"
+  "theme": "auto",
+  "tui": "fullscreen",
+  "env": {
+    "CLAUDE_CODE_PACKAGE_MANAGER_AUTO_UPDATE": "1"
+  }
 }

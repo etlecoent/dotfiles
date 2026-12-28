@@ -10,7 +10,7 @@ brew "gh"       # GitHub CLI
 brew "git"      # version control system
 
 ## AI
-cask "claude-code" # AI coding agent
+cask "claude-code@latest" # AI coding agent
 
 # ════════════════════════════════════════════════════════════════════════════
 # Shell
