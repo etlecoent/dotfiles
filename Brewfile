@@ -26,6 +26,7 @@ cask "ghostty"            # terminal
 cask "visual-studio-code" # code editor
 cask "raycast"            # launcher, window management
 cask "firefox"            # web browser
+cask "libreoffice"        # office suite
 cask "font-jetbrains-mono-nerd-font" # coding font with icons
 
 ## Containers
