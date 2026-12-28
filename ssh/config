@@ -1,2 +1,3 @@
-Host github.com
-    IdentityFile ~/.ssh/id_github
+# Keys are held by the 1Password SSH agent.
+Host *
+    IdentityAgent ~/.1password/agent.sock

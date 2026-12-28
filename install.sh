@@ -1,28 +1,31 @@
 #!/bin/bash
+# Runs the module installers. Safe to re-run.
+# Usage: ./install.sh [module...]   (no argument: every module)
 
-set -e
+set -euo pipefail
 
-DOTFILES_REPO="git@github.com:etlecoent/dotfiles.git"
-DOTFILES_DIR="$HOME/dotfiles"
+DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-echo "==> Dotfiles Installation Script"
-echo ""
+source "$DOTFILES_DIR/lib/common.sh"
 
-# Check if dotfiles directory already exists
-if [ -d "$DOTFILES_DIR" ]; then
-    echo "Dotfiles directory already exists at $DOTFILES_DIR"
-    echo "Pulling latest changes..."
-    cd "$DOTFILES_DIR"
-    git pull
-else
-    echo "Cloning dotfiles repository..."
-    git clone "$DOTFILES_REPO" "$DOTFILES_DIR"
-    cd "$DOTFILES_DIR"
-fi
+# Order matters: brew installs what the others use, and ssh comes last because
+# it may wait for you to turn on the 1Password agent.
+MODULES=(brew git ghostty starship zsh claude ssh)
 
-echo ""
-echo "==> Running setup script..."
-bash setup.sh
+selected=("$@")
+[[ $# -gt 0 ]] || selected=("${MODULES[@]}")
 
-echo ""
-echo "==> Installation complete!"
+# Reject typos before installing anything.
+for module in "${selected[@]}"; do
+    [[ " ${MODULES[*]} " == *" $module "* ]] ||
+        die "unknown module: $module (choose from: ${MODULES[*]})"
+done
+
+# Always run in the order of MODULES, whatever order was typed.
+for module in "${MODULES[@]}"; do
+    [[ " ${selected[*]} " == *" $module "* ]] || continue
+    log "Installing $module"
+    "$DOTFILES_DIR/$module/install.sh" || die "$module install failed"
+done
+
+log "Done. Open a new terminal to load any new configuration."

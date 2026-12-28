@@ -1,10 +1,12 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "cleanupPeriodDays": 14,
-  "model": "opusplan",
+  "model": "sonnet",
   "permissions": {
     "deny": [
-      "Bash(rm -rf|sudo|chmod 777:*)",
+      "Bash(rm -rf:*)",
+      "Bash(sudo:*)",
+      "Bash(chmod 777:*)",
       "Read(**/.env)",
       "Read(**/.env.*)",
       "Read(**/.ssh/*)",
@@ -17,11 +19,27 @@
       "Write(**/.ssh/*)",
       "Write(**/credentials.yml.enc)",
       "Write(**/config/master.key)",
-      "Bash(git reset --hard|git push -f|git push --force|git clean -f|git branch -D:*)"
-    ],
-    "allow": [
-      "Read(**/example.env.*)",
-      "Write(**/example.env.*)"
+      "Bash(git reset --hard:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push --force:*)",
+      "Bash(git clean -f:*)",
+      "Bash(git branch -D:*)",
+      "Bash(brew install:*)",
+      "Bash(brew reinstall:*)",
+      "Bash(brew uninstall:*)",
+      "Bash(brew remove:*)",
+      "Bash(brew rm:*)",
+      "Bash(brew upgrade:*)",
+      "Bash(brew autoremove:*)",
+      "Bash(brew cleanup:*)",
+      "Bash(brew tap:*)",
+      "Bash(brew untap:*)",
+      "Bash(brew link:*)",
+      "Bash(brew unlink:*)",
+      "Bash(brew services:*)",
+      "Bash(brew bundle install:*)",
+      "Bash(brew bundle cleanup:*)",
+      "Bash(brew bundle)"
     ]
   },
   "autoMemoryEnabled": false,
@@ -29,6 +47,5 @@
     "type": "command",
     "command": "~/.claude/statusline.sh",
     "padding": 0
-  },
-  "outputStyle": "architect"
+  }
 }

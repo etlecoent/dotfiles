@@ -9,8 +9,6 @@ Create well-structured commits following conventional commit format with automat
 
 ## Workflow
 
-### 
-
 ### 1. Analyze Changes and Group by Work Items
 
 Run git status and git diff to understand all changes:
@@ -38,7 +36,7 @@ Before going to the next step. Present the user with a summary of the planned co
 - The type of change (feature, fix, refactor, etc.)
 - The files involved
 - A brief description of the change (based on the diff)
-With AskUSerQuestionTool, prompt the user to review the planned commit list and make adjustments based on the user's feedback.
+Ask the user (with a question tool if you have one) to review the planned commit list and make adjustments based on the user's feedback.
 
 ### 3. For Each Work Item
 
@@ -63,7 +61,7 @@ Analyze the staged changes to generate a conventional commit message:
 
 [optional body]
 
-Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>
+[attribution trailer, if your tool defines one]
 ```
 
 **Type selection** (based on staged changes):
@@ -94,8 +92,6 @@ feat: add user authentication with JWT
 
 Implement JWT-based authentication system with refresh tokens.
 Includes login, logout, and token validation middleware.
-
-Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>
 ```
 
 ```
@@ -103,14 +99,10 @@ fix: resolve memory leak in event listeners
 
 Event listeners were not properly cleaned up on component unmount,
 causing memory accumulation. Added cleanup in useEffect.
-
-Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>
 ```
 
 ```
 refactor: extract validation logic to separate module
-
-Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>
 ```
 
 #### 3c. Create Commit
@@ -123,7 +115,7 @@ git commit -m "$(cat <<'EOF'
 
 [optional body]
 
-Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>
+[attribution trailer, if your tool defines one]
 EOF
 )"
 ```
@@ -139,6 +131,6 @@ Continue with the next work item until all changes are committed.
 - **Stage specific files** - never use `git add .` or `git add -A`
 - **One work item = one commit** - don't mix unrelated changes
 - **Generate messages from actual changes** - read the diff to understand what changed
-- **Always include co-author tag** for transparency
+- **Include your tool's attribution trailer** for transparency, if it defines one
 - **Use heredoc** for commit messages to handle multi-line formatting correctly
 - **Don't push** unless explicitly requested by the user

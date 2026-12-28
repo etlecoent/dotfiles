@@ -9,6 +9,9 @@ brew "tree"     # directory tree viewer
 brew "gh"       # GitHub CLI
 brew "git"      # version control system
 
+## AI
+cask "claude-code" # AI coding agent
+
 # ════════════════════════════════════════════════════════════════════════════
 # Shell
 # ════════════════════════════════════════════════════════════════════════════
